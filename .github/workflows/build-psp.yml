@@ -1,0 +1,42 @@
+name: Build PSP PRX
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.c'
+      - '**.h'
+      - '**.S'
+      - '**.exp'
+      - '**/Makefile'
+      - Makefile
+      - build_psp.sh
+      - .github/workflows/build-psp.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with PSPDEV
+        run: |
+          docker pull pspdev/pspdev:latest
+          docker image inspect --format '{{index .RepoDigests 0}}' pspdev/pspdev:latest
+          docker run --rm -v "$PWD:/source" -w /source --entrypoint /bin/sh pspdev/pspdev:latest -c 'sh build_psp.sh'
+          test -s PSPTVFullscreen.prx
+          sha256sum PSPTVFullscreen.prx > PRX_SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PSPTVFullscreen-PRX
+          path: |
+            PSPTVFullscreen.prx
+            PRX_SHA256.txt
+          if-no-files-found: error
+          retention-days: 30
