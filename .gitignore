@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.prx
+exports.c
+PARAM.SFO
+EBOOT.PBP
+PRX_SHA256.txt
+__pycache__/

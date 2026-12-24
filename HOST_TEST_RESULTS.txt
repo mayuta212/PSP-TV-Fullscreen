@@ -1,0 +1,260 @@
+PASS 0 A=2996 B=2995 sessions=1 restores=1
+PASS 1 A=2996 B=2995 sessions=1 restores=1
+PASS 2 A=0 B=0 sessions=0 restores=0
+PASS 3 A=0 B=0 sessions=0 restores=0
+PASS 4 A=0 B=0 sessions=0 restores=0
+PASS 5 A=0 B=0 sessions=0 restores=0
+PASS 6 A=0 B=0 sessions=0 restores=0
+PASS 7 A=0 B=0 sessions=0 restores=0
+PASS 8 A=0 B=0 sessions=0 restores=0
+PASS 9 A=0 B=0 sessions=0 restores=0
+PASS 10 A=0 B=0 sessions=0 restores=0
+PASS 11 A=2996 B=2995 sessions=1 restores=1
+PASS 12 A=0 B=0 sessions=0 restores=0
+PASS 13 A=0 B=0 sessions=0 restores=0
+PASS 14 A=0 B=0 sessions=0 restores=0
+PASS 15 A=0 B=0 sessions=0 restores=0
+PASS 16 A=0 B=0 sessions=0 restores=0
+PASS 17 A=0 B=0 sessions=0 restores=0
+PASS 18 A=0 B=0 sessions=0 restores=0
+PASS 19 A=0 B=0 sessions=0 restores=0
+PASS 20 A=0 B=0 sessions=0 restores=0
+PASS 21 A=0 B=0 sessions=0 restores=0
+PASS 22 A=0 B=0 sessions=0 restores=0
+PASS 23 A=0 B=0 sessions=0 restores=0
+PASS 24 A=0 B=0 sessions=0 restores=0
+PASS 25 A=0 B=0 sessions=0 restores=0
+PASS 26 A=0 B=0 sessions=23 restores=23
+PASS 27 A=0 B=0 sessions=23 restores=23
+PASS 28 A=0 B=0 sessions=0 restores=0
+PASS 29 A=0 B=0 sessions=0 restores=0
+PASS 30 A=0 B=0 sessions=23 restores=23
+PASS 31 A=2996 B=2995 sessions=1 restores=1
+PASS 32 A=0 B=0 sessions=23 restores=23
+PASS 33 A=0 B=0 sessions=0 restores=0
+PASS 35 A=2996 B=2995 sessions=1 restores=1
+PASS 36 A=0 B=0 sessions=0 restores=0
+PASS 38 A=2996 B=2995 sessions=1 restores=1
+PASS 40 A=2666 B=2665 sessions=1 restores=1
+PASS 41 A=0 B=0 sessions=0 restores=0
+PASS 44 A=1 B=1 sessions=23 restores=23
+PASS 47 A=23 B=0 sessions=23 restores=23
+PASS 55 A=1 B=0 sessions=1 restores=1
+PASS 56 A=1 B=0 sessions=1 restores=1
+PASS 57 A=38 B=0 sessions=38 restores=38
+PASS 59 A=1498 B=1497 sessions=1 restores=1
+PASS 60 A=2996 B=2995 sessions=1 restores=1
+PASS 61 A=2996 B=2995 sessions=1 restores=1
+PASS 62 A=0 B=0 sessions=0 restores=0
+PASS 68 A=0 B=0 sessions=0 restores=0
+PASS 69 A=2972 B=2972 sessions=2 restores=2
+PASS 70 A=2972 B=2972 sessions=2 restores=2
+PASS 71 A=2972 B=2972 sessions=2 restores=2
+PASS 72 A=2968 B=2967 sessions=2 restores=2
+PASS 73 A=2968 B=2967 sessions=2 restores=2
+PASS 74 A=2996 B=2995 sessions=1 restores=1
+PASS 75 A=2996 B=2995 sessions=1 restores=1
+PASS 76 A=2996 B=2995 sessions=1 restores=1
+PASS 77 A=2996 B=2995 sessions=1 restores=1
+PASS 78 A=2964 B=2963 sessions=2 restores=2
+PASS 79 A=0 B=0 sessions=23 restores=23
+PASS 80 A=1498 B=1498 sessions=1 restores=1
+PASS 81 A=23 B=0 sessions=23 restores=23
+PASS 82 A=0 B=0 sessions=0 restores=0
+PASS 83 A=535 B=535 sessions=1 restores=0
+PASS 84 A=0 B=0 sessions=23 restores=23
+PASS 85 A=2995 B=2994 sessions=1 restores=1
+PASS 86 A=0 B=0 sessions=23 restores=23
+PASS 87 A=2996 B=2995 sessions=1 restores=1
+PASS 88 A=0 B=0 sessions=23 restores=23
+PASS 89 A=0 B=0 sessions=23 restores=23
+PASS 90 A=0 B=0 sessions=23 restores=23
+PASS 91 A=2995 B=2995 sessions=1 restores=1
+PASS 92 A=5 B=5 sessions=1 restores=1
+PASS 93 A=31 B=30 sessions=1 restores=1
+PASS 94 A=2965 B=2964 sessions=2 restores=2
+PASS 95 A=2948 B=2946 sessions=2 restores=2
+PASS 96 A=349 B=348 sessions=1 restores=1
+PASS 97 A=2041 B=2039 sessions=2 restores=2
+PASS 98 A=2708 B=2703 sessions=6 restores=6
+PASS 99 A=2947 B=2946 sessions=2 restores=2
+PASS 100 A=2996 B=2995 sessions=1 restores=1
+PASS 101 A=2994 B=2994 sessions=1 restores=1
+PASS 102 A=2994 B=2994 sessions=1 restores=1
+PASS 103 A=2994 B=2994 sessions=1 restores=1
+PASS 104 A=2996 B=2995 sessions=1 restores=1
+PASS 105 A=2996 B=2995 sessions=1 restores=1
+PASS 106 A=2965 B=2964 sessions=2 restores=2
+PASS 107 A=2968 B=2967 sessions=2 restores=2
+PASS 108 A=2965 B=2964 sessions=2 restores=2
+PASS 109 A=2995 B=2994 sessions=1 restores=1
+PASS 110 A=38 B=0 sessions=38 restores=38
+PASS 111 A=38 B=0 sessions=38 restores=38
+PASS 112 A=2881 B=2880 sessions=2 restores=2
+PASS 113 A=1498 B=1498 sessions=1 restores=1
+PASS 114 A=535 B=535 sessions=1 restores=0
+PASS 115 A=76 B=76 sessions=38 restores=38
+PASS 116 A=4479 B=4470 sessions=30 restores=30
+PASS 117 A=2996 B=2995 sessions=1 restores=1
+PASS 118 A=35935 B=35935 sessions=1 restores=1
+PASS 119 A=2958 B=2956 sessions=2 restores=2
+PASS 120 A=435 B=434 sessions=1 restores=1
+PASS 121 A=143933 B=143933 sessions=1 restores=1
+PASS 122 periodic slots and log cap
+PASS 123 periodic writer schedule
+PASS 124 CFG OPEN -> Auto
+PASS 125 A=2996 B=2995 sessions=1 restores=1
+PASS 126 A=2996 B=2995 sessions=1 restores=1
+PASS 127 CFG INVALID -> Auto
+PASS 128 CFG READ -> Auto
+PASS 129 CFG TOO_LARGE -> Auto
+PASS 130 A=2996 B=2995 sessions=1 restores=1
+PASS 131 A=2996 B=2995 sessions=1 restores=1
+PASS 132 A=2996 B=2995 sessions=1 restores=1
+PASS 133 CFG INVALID -> Auto
+PASS 134 A=2976 B=2976 sessions=2 restores=2
+PASS 135 A=2959 B=2958 sessions=3 restores=3
+PASS 136 CFG CLOSE -> Auto
+first_us=5650200 releases=0 noSubmit=0 resumes=0 PASS 137 A=2891 B=2890 sessions=1 restores=1
+first_us=5950200 releases=0 noSubmit=0 resumes=0 PASS 138 A=2882 B=2881 sessions=1 restores=1
+first_us=21550500 releases=0 noSubmit=0 resumes=0 PASS 139 A=2414 B=2413 sessions=1 restores=1
+first_us=2150050 releases=0 noSubmit=0 resumes=0 PASS 140 A=2996 B=2995 sessions=1 restores=1
+first_us=2150050 releases=1 noSubmit=1 resumes=0 PASS 141 A=535 B=535 sessions=1 restores=1
+first_us=2150050 releases=1 noSubmit=1 resumes=1 PASS 142 A=2787 B=2787 sessions=2 restores=2
+first_us=2150050 releases=1 noSubmit=1 resumes=1 PASS 143 A=2186 B=2186 sessions=2 restores=2
+first_us=2583450 releases=0 noSubmit=0 resumes=0 PASS 144 A=2983 B=2982 sessions=1 restores=1
+first_us=123352500 releases=0 noSubmit=0 resumes=0 PASS 145 A=1100 B=1099 sessions=1 restores=1
+resets=1 waits=0 rearmUs=1433350 proofs=4 PASS 146 A=2953 B=2952 sessions=2 restores=2
+resets=1 waits=0 rearmUs=1433350 proofs=4 PASS 147 A=2953 B=2952 sessions=2 restores=2
+resets=1 waits=0 rearmUs=1433350 proofs=4 PASS 148 A=2953 B=2952 sessions=2 restores=2
+resets=0 waits=1 rearmUs=0 proofs=4 PASS 149 A=2941 B=2941 sessions=2 restores=2
+PASS 150 A=0 B=0 sessions=0 restores=0
+PASS 151 A=0 B=0 sessions=0 restores=0
+PASS 152 A=2977 B=2976 sessions=2 restores=2
+PASS 153 A=2996 B=2995 sessions=1 restores=1
+PASS 154 A=2996 B=2995 sessions=1 restores=1
+PASS 155 A=2996 B=2995 sessions=1 restores=1
+PASS 156 A=2996 B=2995 sessions=1 restores=1
+PASS 157 A=2404 B=2404 sessions=2 restores=2
+PASS 158 A=2770 B=2770 sessions=2 restores=2
+PASS 159 A=2770 B=2770 sessions=2 restores=2
+PASS 160 A=535 B=535 sessions=1 restores=0
+PASS 161 A=535 B=535 sessions=1 restores=0
+PASS 162 A=535 B=535 sessions=1 restores=0
+PASS 163 A=2995 B=2994 sessions=1 restores=1
+PASS 164 A=2968 B=2967 sessions=2 restores=2
+PASS 165 A=2987 B=2986 sessions=2 restores=2
+PASS 166 A=2968 B=2967 sessions=2 restores=2
+visits=3 repairs=3 entries=4 waits=0 fast=3 PASS 167 A=2911 B=2909 sessions=4 restores=4
+visits=3 repairs=3 entries=4 waits=0 fast=3 PASS 168 A=2911 B=2909 sessions=4 restores=4
+PASS 169 A=2957 B=2957 sessions=2 restores=2
+PASS 170 A=2957 B=2957 sessions=2 restores=2
+PASS 171 A=2940 B=2940 sessions=2 restores=2
+PASS 172 A=2943 B=2943 sessions=2 restores=2
+PASS 04g 480p filter=0 aspect=0 case=0 native=1 sessions=0 restores=0
+PASS 04g 480p filter=1 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 04g 480p filter=2 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 04g 480p filter=3 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 04g 480p filter=0 aspect=1 case=0 native=1 sessions=0 restores=0
+PASS 04g 480p filter=1 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 04g 480p filter=2 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 04g 480p filter=3 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 04g 480i filter=0 aspect=0 case=0 native=1 sessions=0 restores=0
+PASS 04g 480i filter=1 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 04g 480i filter=2 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 04g 480i filter=3 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 04g 480i filter=0 aspect=1 case=0 native=1 sessions=0 restores=0
+PASS 04g 480i filter=1 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 04g 480i filter=2 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 04g 480i filter=3 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=0 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=1 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=2 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=3 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=0 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=1 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=2 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=3 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=0 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=1 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=2 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=3 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=0 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=1 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=2 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=3 aspect=1 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=0 aspect=0 case=1 native=0 sessions=0 restores=0
+PASS 03g 480p filter=0 aspect=0 case=2 native=0 sessions=0 restores=0
+PASS 03g 480p filter=0 aspect=0 case=3 native=0 sessions=0 restores=0
+PASS 03g 480p filter=0 aspect=0 case=4 native=0 sessions=1 restores=1
+PASS 03g 480p filter=0 aspect=0 case=5 native=0 sessions=0 restores=0
+PASS 03g 480p filter=0 aspect=0 case=6 native=0 sessions=0 restores=0
+PASS 03g 480p filter=0 aspect=0 case=7 native=0 sessions=0 restores=0
+PASS 03g 480i filter=0 aspect=0 case=0 native=0 sessions=2 restores=2
+PASS 03g 480p filter=0 aspect=0 case=0 native=0 sessions=2 restores=2
+PASS 03g 480i filter=0 aspect=0 case=0 native=0 sessions=2 restores=2
+PASS 03g 480p filter=0 aspect=0 case=0 native=0 sessions=2 restores=2
+PASS EXP08 03g sample 0 mode=2d2 shift=219 real=698x480
+PASS EXP08 03g sample 1 mode=6d1 shift=219 real=698x480
+PASS EXP08 03g sample 2 mode=6d1 shift=219 real=698x480
+PASS EXP08 03g sample 3 mode=6d1 shift=219 real=698x480
+PASS EXP08 03g sample 4 mode=2d2 shift=219 real=698x480
+PASS 04g format transition matrix
+PASS 03g 480p filter=0 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=1 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=2 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480i filter=0 aspect=0 case=8 native=0 sessions=2 restores=2
+PASS 03g 480i filter=1 aspect=0 case=8 native=0 sessions=2 restores=2
+PASS 03g 480i filter=2 aspect=0 case=8 native=0 sessions=2 restores=2
+PASS 03g 480p filter=0 aspect=0 case=8 native=0 sessions=2 restores=2
+PASS 03g 480p filter=1 aspect=0 case=8 native=0 sessions=2 restores=2
+PASS 03g 480p filter=2 aspect=0 case=8 native=0 sessions=2 restores=2
+PASS 13 A=2853 B=2853 sessions=1 restores=1
+PASS 0 A=2995 B=2995 sessions=1 restores=1
+PASS 0 A=2993 B=2992 sessions=1 restores=1
+PASS 04g 480p filter=0
+log=0 aspect=0 case=0 native=1 sessions=0 restores=0
+PASS 04g 480p filter=3
+log=0 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=0
+log=0 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS 03g 480p filter=3
+log=0 aspect=0 case=0 native=0 sessions=1 restores=1
+PASS unsupported API-only diagnostic
+PASS unsupported API-only diagnostic
+PASS unsupported API-only diagnostic
+PASS unsupported API-only diagnostic
+PASS legacy 480p 16:9 select=0 refresh=0 final_kind=0 rows=2
+PASS legacy 480p 4:3 select=0 refresh=0 final_kind=0 rows=2
+PASS legacy 480i 16:9 select=0 refresh=0 final_kind=0 rows=2
+PASS legacy 480i 4:3 select=0 refresh=0 final_kind=0 rows=2
+PASS invalid aspect select=0 refresh=0 final_kind=0 rows=2
+PASS late interlace select=0 refresh=0 final_kind=0 rows=2
+PASS invalid framebuffer select=0 refresh=0 final_kind=0 rows=2
+PASS native selection error select=0 refresh=0 final_kind=0 rows=2
+PASS native success but no geometry change 480p select=0 refresh=0 final_kind=0 rows=2
+PASS native success but no geometry change 480i select=0 refresh=0 final_kind=0 rows=2
+PASS unknown geometry select=0 refresh=0 final_kind=0 rows=2
+PASS internal LCD select=0 refresh=0 final_kind=0 rows=2
+PASS unknown mode select=0 refresh=0 final_kind=0 rows=2
+PASS modern 480p 16:9 select=1 refresh=1 final_kind=3 rows=5
+PASS modern 480p 4:3 select=1 refresh=1 final_kind=3 rows=5
+PASS modern 480i 16:9 select=1 refresh=0 final_kind=5 rows=4
+PASS modern 480i 4:3 select=1 refresh=0 final_kind=5 rows=4
+PASS invalid aspect select=0 refresh=0 final_kind=2 rows=3
+PASS late interlace select=0 refresh=0 final_kind=4 rows=2
+PASS invalid framebuffer select=1 refresh=0 final_kind=2 rows=6
+PASS native selection error select=1 refresh=0 final_kind=2 rows=3
+PASS native success but no geometry change 480p select=1 refresh=1 final_kind=2 rows=6
+PASS native success but no geometry change 480i select=1 refresh=0 final_kind=4 rows=7
+PASS unknown geometry select=0 refresh=0 final_kind=0 rows=14
+PASS internal LCD select=0 refresh=0 final_kind=1 rows=2
+PASS unknown mode select=0 refresh=0 final_kind=0 rows=2
+PASS all zero 480p select=0 refresh=0 final_kind=0 rows=2
+PASS all zero early 480i select=0 refresh=0 final_kind=0 rows=2
+PASS both banks active select=0 refresh=0 final_kind=0 rows=2
+PASS both banks active early 480i select=0 refresh=0 final_kind=0 rows=2
+PASS bank changes after select select=1 refresh=0 final_kind=0 rows=4
+PASS display API error select=0 refresh=0 final_kind=0 rows=2
+PASS native log=0 480p
+PASS native log=0 480i

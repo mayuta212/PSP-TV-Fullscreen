@@ -1,0 +1,1 @@
+typedef unsigned REGHANDLE;struct RegParam{int regtype,namelen,unk2,unk3;char name[256];};int sceRegOpenRegistry(struct RegParam*,int,REGHANDLE*);int sceRegOpenCategory(REGHANDLE,const char*,int,REGHANDLE*);int sceRegGetKeyValueByName(REGHANDLE,const char*,void*,unsigned);int sceRegCloseCategory(REGHANDLE);int sceRegCloseRegistry(REGHANDLE);

@@ -1,0 +1,1 @@
+PSP cross-build and hardware testing not performed for v2.0.0-rc1.

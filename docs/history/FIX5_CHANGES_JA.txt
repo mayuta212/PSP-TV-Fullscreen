@@ -1,0 +1,1 @@
+FIX5: FIX4ベース。GE enqueue が負値を返した場合だけ既存の120ms保持経路に追加する。新規GEリストは未登録、次の新規フレームで再試行。保留中のGEジョブ、入力異常、VRAM変化は従来通り復元。GE_FAULT は累積の enqueue/pending/precondition/other 件数。既存のGE_FAILED、5秒以上のバックオフは維持。実機ログのlastStatus=1は保留を示すため、この修正だけでロゴ問題が解決するとは限らない。PSP実機未検証。
