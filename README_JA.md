@@ -1,5 +1,8 @@
 PSPTVFullscreen v2.0.0-rc1 Universal 検証版
 
+[English](README.md) | [日本語](README_JA.md)
+
+
 ![PSP TV Fullscreen — OFF vs ON](PSP-TV-Fullscreen-Social-Preview-1280x640.jpg)
 
 開発: mayuta212 / GE描画リスト: lain0neo の PSPTVFull03g を基に作成。

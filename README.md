@@ -1,5 +1,8 @@
 PSPTVFullscreen v2.0.0-rc1 Universal test build
 
+[English](README.md) | [日本語](README_JA.md)
+
+
 ![PSP TV Fullscreen — OFF vs ON](PSP-TV-Fullscreen-Social-Preview-1280x640.jpg)
 
 By mayuta212. GE command list based on lain0neo's PSPTVFull03g.
