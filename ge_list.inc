@@ -90,7 +90,7 @@ static void build_list(int test){
     g_list[n++] = CMD(0xCB, 0);                 /* vaciar cache de texturas */
     g_list[n++] = CMD(0x12, VT_TEX);
     n = vaddr_cmds(g_list, n, g_vtx);
-    g_list[n++] = CMD(0x04, (6u << 16) | (2u*sprites));
+    g_list[n++] = CMD(0x04, (6u << 16) | (2u*sprites)); 
     g_list[n++] = CMD(0x1E, 0);
     g_finish_idx=(int)n;
     g_list[n++] = CMD(0x0F, 0);                 /* FINISH */

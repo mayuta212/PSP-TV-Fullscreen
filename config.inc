@@ -1,22 +1,30 @@
-#define CONFIG_PATH "ms0:/SEPLUGINS/PSPTVFullscreen.cfg"
+#define CONFIG_PATH CONFIG_MS
+static const char *cfg_path;
+static int cfg_first_rc;
+#ifdef HOST_TEST
+static int cfg_missing(int rc){return rc==-2||(uint32_t)rc==0x80010002u;}
+#endif
 enum { BILINEAR, HSHARP, NEAREST };
-static unsigned requested, choice, cfg_bytes, cfg_rc, diagnostics;
+static unsigned requested, choice, cfg_bytes, cfg_rc;
 static const char *cfg_err;
 typedef struct {
  char word[40]; unsigned len,comment,bytes,step,be;
  unsigned char start[3],half;
  const char *err;
- int mode, log_seen, log_value;
+ int mode;
+ unsigned logging;
 } Config;
 
 static void cfg_end(Config *s){
  s->comment=0;
  if(!s->len||s->err)return;
+
  char *w=s->word;
  w[s->len]=0;
- if(!strncmp(w,"log=",4)){
-  if(s->log_seen||s->len!=5||(w[4]!='0'&&w[4]!='1')){s->err="INVALID_LOG";return;}
-  s->log_seen=1;s->log_value=w[4]-'0';s->len=0;return;
+ if(s->len>=4&&!memcmp(w,"log=",4)){
+  /* Invalid or duplicate log settings disable logging only. */
+  s->logging=s->logging?3:!strcmp(w,"log=1")?2:1;
+  s->len=0;return;
  }
  if(s->mode>=0){s->err="DUPLICATE";return;}
  if(s->len>=7&&!memcmp(w,"filter=",7))w+=7;
@@ -70,13 +78,19 @@ static void cfg_finish(Config *s){
  cfg_end(s);
  if(!s->err&&s->mode<0)s->err="EMPTY";
 }
+#ifdef HOST_TEST
 static void read_filter(void){
  unsigned char buf[256];
  Config s={.mode=-1};
-#ifdef HOST_TEST_LOG_DEFAULT
- s.log_value=1;
-#endif
- int fd=sceIoOpen(CONFIG_PATH,PSP_O_RDONLY,0),rc=0;
+ cfg_path=storage_ef?CONFIG_EF:CONFIG_MS;
+ int fd=sceIoOpen(cfg_path,PSP_O_RDONLY,0),rc=0;
+ cfg_first_rc=fd<0?fd:0;
+ /* An invalid/unreadable preferred CFG must not silently enable another
+  * configuration. Only a missing file permits an alternate volume. */
+ if((recognition_enabled||boot_active)&&cfg_missing(fd)){
+  cfg_path=storage_ef?CONFIG_MS:CONFIG_EF;
+  fd=sceIoOpen(cfg_path,PSP_O_RDONLY,0);
+ }
  if(fd<0){s.err="OPEN";rc=fd;}
  else{
   while(!s.err){
@@ -88,15 +102,17 @@ static void read_filter(void){
   int close_rc=sceIoClose(fd);
   if(close_rc<0&&!s.err){s.err="CLOSE";rc=close_rc;}
  }
- diagnostics=!s.err&&s.log_value;
  choice=s.err?0:(unsigned)s.mode;
  requested=choice==3?BILINEAR:choice;
  cfg_err=s.err;cfg_bytes=s.bytes;cfg_rc=(unsigned)rc;
 }
+#endif
 static void report_filter(void){
  uint32_t v[]={requested,!cfg_err,cfg_bytes,cfg_rc};
  line("CONFIG filter valid",v,2);
  uint32_t selected=choice;line("CFG choice",&selected,1);
  line("CFG bytes ioRC",v+2,2);
+ out("CFG_PATH ");out(cfg_path?cfg_path:CONFIG_MS);out("\n");
+ if(recognition_enabled||boot_active){uint32_t first=(uint32_t)cfg_first_rc;line("CFG_FIRST_RC",&first,1);}
  out("CFG_RESULT ");out(cfg_err?cfg_err:"OK");out("\n");
 }

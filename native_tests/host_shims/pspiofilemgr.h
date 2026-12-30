@@ -6,5 +6,6 @@
 #define PSP_O_TRUNC 4
 SceUID sceIoOpen(const char*,int,int);
 int sceIoWrite(SceUID,const void*,SceSize);
+int sceIoMkdir(const char*,int);
 int sceIoClose(SceUID);
 #endif

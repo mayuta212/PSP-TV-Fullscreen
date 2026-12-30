@@ -1,11 +1,11 @@
-"""Print cumulative counter differences for EXP21_FIX5 PSP log archives."""
+"""Print cumulative counter differences for EXP21 PSP log archives."""
 import csv,sys,zipfile
 from collections import defaultdict
 from pathlib import PurePosixPath
 
 def parse(raw):
     header,data=raw.decode('ascii').splitlines()
-    if not header.startswith('EXP21_FIX5 HEX '):raise ValueError('wrong version')
+    if not header.startswith(('EXP21_FIX5 HEX ', 'EXP21_FIX6 HEX ', 'EXP21_FIX12 HEX ', 'EXP21_FIX13 HEX ', 'EXP21_FIX14 HEX ', 'EXP21_FIX15 HEX ', 'EXP21_FIX16 HEX ', 'EXP21_FIX17 HEX ', 'EXP21_FIX18 HEX ', 'EXP21_FIX19 HEX ', 'EXP21_FIX20 HEX ', 'EXP21_FIX21 HEX ', 'EXP21_FIX22 HEX ', 'EXP21_FIX23 HEX ', 'EXP21_FIX24 HEX ', 'EXP21_FIX25 HEX ', 'EXP21_FIX26 HEX ', 'EXP21_FIX27 HEX ')):raise ValueError('wrong version')
     keys=header.split()[2:];values=[int(x,16) for x in data.split()]
     if len(keys)!=len(values):raise ValueError('partial snapshot')
     d=dict(zip(keys,values))

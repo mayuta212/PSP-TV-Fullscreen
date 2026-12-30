@@ -6,3 +6,4 @@ int sceIoOpen(const char*,int,int);int sceIoWrite(int,const void*,unsigned);int 
 
 #define PSP_O_RDONLY 16
 int sceIoRead(int,void*,unsigned);
+#define PSP_O_EXCL 32

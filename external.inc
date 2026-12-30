@@ -3,7 +3,7 @@
  * No DMA writes, no GE submission, no wall-clock-only exit decision. */
 static int stale_output(const Row *r){
  unsigned a=PHYS(r->dma[0]);
- return bank==2&&shadow&&running&&!held&&recovering&&!modified&&job<0&&
+ return model==3&&bank==2&&shadow&&running&&!held&&recovering&&!modified&&job<0&&
   size_ge()==HIGH&&r->mode==initial_row.mode&&r->w==480&&r->h==272&&
   !r->legacy&&same_timing(r)&&r->reg[0]==3&&r->reg[1]==game_window&&!r->scaler[0]&&
   !r->fr&&!r->pr&&output(a)&&PHYS(r->fb)==a&&PHYS(r->pending)==a&&

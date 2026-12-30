@@ -6,3 +6,6 @@ PARAM.SFO
 EBOOT.PBP
 PRX_SHA256.txt
 __pycache__/
+
+.fix27_built
+.fix27_inputs

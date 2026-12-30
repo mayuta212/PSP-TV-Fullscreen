@@ -9,7 +9,7 @@
 static volatile int g_running;
 static unsigned int now, bankoff;
 static int interlace, aspect, selects, refreshes, preset, no_effect, bad_fb, reject, late, switchbank, bad_geom, unknown, lcd, bad_display;
-static int lines, ncols;
+static int lines, ncols, format_flip, format_calls, reg_delay;
 static const char *case_name;
 #define CHECK(c) do {if(!(c)){fprintf(stderr,"FAIL %s: %s at %d\n",case_name,#c,__LINE__);exit(1);}}while(0)
 static void put(unsigned int off,unsigned int val){*(volatile unsigned int*)(unsigned long)(LCDC_BASE+off)=val;}
@@ -32,13 +32,14 @@ int sceDisplayGetMode(int *m,int *w,int *h){
     else{*m=interlace?0x6D1:0x2D2;*w=480;*h=272;}
     return 0;
 }
-int sceDisplayGetFrameBuf(void **f,int *s,int *p,int n){(void)n;*f=bad_fb?0:(void*)0x04000000;*s=512;*p=3;return 0;}
+int sceDisplayGetFrameBuf(void **f,int *s,int *p,int n){(void)n;*f=bad_fb?0:(void*)0x04000000;*s=512;*p=(format_flip&&g_refreshed&&format_calls++>0)?1:3;return 0;}
 int sceRegOpenRegistry(struct RegParam*p,int m,REGHANDLE*h){(void)p;(void)m;*h=1;return 0;}
 int sceRegOpenCategory(REGHANDLE h,const char*n,int m,REGHANDLE*c){(void)h;(void)n;(void)m;*c=2;return 0;}
-int sceRegGetKeyValueByName(REGHANDLE c,const char*n,void*d,unsigned int l){(void)c;(void)n;(void)l;if(aspect<0)return -1;*(unsigned int*)d=(unsigned int)aspect;return 0;}
+int sceRegGetKeyValueByName(REGHANDLE c,const char*n,void*d,unsigned int l){(void)c;(void)n;(void)l;if(reg_delay)now+=(unsigned int)reg_delay;if(aspect<0)return -1;*(unsigned int*)d=(unsigned int)aspect;return 0;}
 int sceRegCloseCategory(REGHANDLE c){(void)c;return 0;}
 int sceRegCloseRegistry(REGHANDLE h){(void)h;return 0;}
-SceUID sceIoOpen(const char*n,int f,int m){(void)f;(void)m;CHECK(strcmp(n,PROBE_PATH)==0);return 1;}
+int sceIoMkdir(const char*n,int m){(void)m;CHECK(strncmp(n,NATIVE_ROOT,strlen(NATIVE_ROOT))==0);return 0;}
+SceUID sceIoOpen(const char*n,int f,int m){(void)f;(void)m;CHECK(strncmp(n,NATIVE_ROOT "/native_",strlen(NATIVE_ROOT "/native_"))==0);CHECK(strcmp(n+strlen(n)-10,"/trace.csv")==0);return 1;}
 int sceIoWrite(SceUID id,const void*b,SceSize n){
     unsigned int i;int c=1;const char*p=b;(void)id;CHECK(n>0);CHECK(p[n-1]=='\n');
     for(i=0;i<n;i++)if(p[i]==',')c++;
@@ -62,7 +63,7 @@ static void reset(const char*n,unsigned int bank,int i,int a){
     case_name=n;memset((void*)(unsigned long)LCDC_BASE,0,0x1000);
     now=0;bankoff=bank;interlace=i;aspect=a;selects=refreshes=preset=0;
     no_effect=bad_fb=reject=late=switchbank=bad_geom=unknown=lcd=bad_display=0;
-    lines=ncols=0;g_running=1;g_bank=BANK_UNKNOWN;g_refreshed=0;g_early_interlace=0;g_aspect=-1;g_preset=0;g_select_return=g_refresh_return=g_hw_format=-1;g_row_count=0;
+    lines=ncols=format_flip=format_calls=reg_delay=0;g_running=1;g_bank=BANK_UNKNOWN;g_refreshed=0;g_early_interlace=0;g_aspect=-1;g_preset=0;g_select_return=g_refresh_return=g_hw_format=-1;g_row_count=0;
 }
 static void setup(void){
     if(unknown==1)return;
@@ -72,10 +73,11 @@ static void setup(void){
     if(unknown==3){put(0,3);put(0x100,3);}
 }
 static void run(int ns,int nr,int kind){
-    setup();native_run(&g_running,0,interlace&&!late?0xd1:0x2d2,1);if(!bankoff&&!switchbank){ns=nr=0;kind=OTHER;}CHECK(selects==ns);CHECK(refreshes==nr);
-    CHECK(g_row_count>0);CHECK(lines==(int)g_row_count+1);CHECK(ncols==38);
+    setup();int result=native_run(&g_running,0,interlace&&!late?0xd1:0x2d2);if(!bankoff&&!switchbank){ns=nr=0;kind=OTHER;}CHECK(selects==ns);CHECK(refreshes==nr);
+    CHECK(g_row_count>0);CHECK(lines==(int)g_row_count+1);CHECK(ncols==41);
     CHECK(g_rows[g_row_count-1].event==FINISHED);
     CHECK(g_rows[g_row_count-1].kind==(unsigned int)kind);
+    CHECK(result==(int)ptv_native_result(ns>0,kind==AV_I_SCALED||kind==AV_P_SCALED));
     if(ns)CHECK(preset==(aspect==0?5:1));
     if(bankoff==0 && !unknown && !bad_display)CHECK(g_rows[g_row_count-1].enabled==UNAVAILABLE);
     printf("PASS %s select=%d refresh=%d final_kind=%d rows=%u\n",case_name,selects,refreshes,kind,g_row_count);
@@ -105,11 +107,14 @@ int main(void){
     reset("both banks active early 480i",0,1,0);unknown=3;run(0,0,OTHER);
     reset("bank changes after select",0x100,0,0);switchbank=1;run(1,0,OTHER);
     reset("display API error",0,0,0);bad_display=1;run(0,0,OTHER);
-    for(i=0;i<2;i++){
-        reset("native logging disabled",0x100,i,0);setup();
-        native_run(&g_running,0,i?0xd1:0x2d2,0);
-        CHECK(selects==1);CHECK(refreshes==!i);CHECK(!lines&&!g_row_count);
-        printf("PASS native log=0 480%s\n",i?"i":"p");
-    }
+    reset("format changes before native refresh",0x100,0,0);format_flip=1;run(1,0,AV_P_BASE);
+    reset("early interlace deadline crossed by registry",0x100,1,0);reg_delay=650000;run(0,0,OTHER);
+    reset("already scaled",0x100,0,0);setup();preset=5;scaled();
+    CHECK(native_run(&g_running,0,0x2d2)==PTV_NATIVE_ALREADY_SCALED);
+    CHECK(!selects&&!refreshes);
+    puts("PASS Native already scaled result (no invocation)");
+    /* Leave g_row_count, preset, flags and select/refresh state dirty. */
+    reset("prior state reset",0x100,0,0);g_refreshed=g_early_interlace=1;g_row_count=12;g_select_return=77;
+    run(1,1,AV_P_SCALED);
     return 0;
 }

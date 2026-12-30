@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.0
+
+- Add experimental 09g native scaling and verify scaled 480i geometry after selection.
+- Keep dedicated 03g/04g GE paths and add generic fallback and recovery.
+- Provide optional rotating logs, disabled by default. See [release notes](RELEASE_v2.0.0.md).
+
 ## v2.0.0-rc1
 Naming and documentation cleanup from EXP21_FIX12. No rendering changes.
 
